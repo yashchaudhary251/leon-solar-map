@@ -19,11 +19,12 @@
   </style>
 </head>
 <body>
-    <div id="controls">
+  <div id="controls">
     <h3 style="margin:0 0 8px 0;">Leon County Solar Sites</h3>
-    <p style="margin:0 0 10px 0; font-size:13px;">Parcels scored by size for small solar sites</p>
+    <p style="margin:0 0 10px 0; font-size:13px;">Scored by size, reduced if in a flood zone</p>
     <label>Min Score: 
       <select id="scoreFilter">
+        <option value="40">40+</option>
         <option value="70" selected>70+</option>
         <option value="100">100 only</option>
       </select>
@@ -32,6 +33,7 @@
     <div style="margin-top:12px; font-size:13px;">
       <div><span style="display:inline-block; width:12px; height:12px; background:red; margin-right:6px;"></span> Score 100</div>
       <div><span style="display:inline-block; width:12px; height:12px; background:orange; margin-right:6px;"></span> Score 70</div>
+      <div><span style="display:inline-block; width:12px; height:12px; background:yellow; margin-right:6px;"></span> Score 40</div>
     </div>
   </div>
   <div id="map"></div>
@@ -44,7 +46,7 @@
     var geojsonLayer;
     var allData;
 
-    fetch('leon_parcels_web.geojson')
+    fetch('leon_parcels_web_v2.geojson')
       .then(response => response.json())
       .then(data => {
         allData = data;
@@ -62,7 +64,7 @@
         style: function(feature) {
           var score = feature.properties.solar_score;
           return {
-            color: score >= 100 ? 'red' : score >= 70 ? 'orange' : 'green',
+            color: score >= 100 ? 'red' : score >= 70 ? 'orange' : 'yellow',
             weight: 1,
             fillOpacity: 0.6
           };
@@ -74,7 +76,8 @@
             "<b>Owner:</b> " + p.OWN_NAME + "<br>" +
             "<b>Address:</b> " + p.PHY_ADDR1 + "<br>" +
             "<b>Area (m²):</b> " + Math.round(p.area_m2) + "<br>" +
-            "<b>Score:</b> " + p.solar_score
+            "<b>Score:</b> " + p.solar_score + "<br>" +
+            "<b>In flood zone:</b> " + (p.in_flood == 1 ? "Yes" : "No")
           );
         }
       }).addTo(map);
