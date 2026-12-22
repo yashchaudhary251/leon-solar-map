@@ -1,27 +1,39 @@
 # Leon County Solar Site Suitability Map
 
-An interactive web map that ranks land parcels in Leon County, Florida for small solar installations based on parcel size.
+An interactive web map that ranks land parcels in Leon County, Florida for small solar installations.
 
 **Live map:** https://yashchaudhary251.github.io/leon-solar-map/
 
 ## What it does
 
-- Shows county parcels colored by a simple solar score (based on area)
+- Shows county parcels colored by a solar suitability score
 - Lets you filter by minimum score
-- Click any parcel to see owner, address, area, and score
+- Click any parcel to see owner, address, area, score, and whether it is in a flood zone
 - Download the filtered parcels as GeoJSON
+
+## Scoring
+
+Parcels are scored mainly by size:
+- About 10+ acres → 100
+- About 2.5–10 acres → 70
+
+Then two simple reductions are applied:
+- −30 points if the parcel overlaps a high-risk flood zone (FEMA Zone A or AE)
+- −30 points if the parcel is extremely large (over ~200 acres), because these are usually not practical for small solar sites
+
+The web map shows parcels with a final score of 40 or higher.
 
 ## How I built it
 
 1. Cleaned and scored the official parcel data in QGIS
-2. Repeated the process in Python with GeoPandas
+2. Repeated and extended the process in Python with GeoPandas (added flood-zone check and size limit)
 3. Loaded the data into PostgreSQL/PostGIS
 4. Built the web map with Leaflet and published it on GitHub Pages
 
 ## Data
 
-Official Leon County parcel boundaries (public data).  
-Only parcels with a solar score of 70 or higher are included in the web version to keep the file size reasonable.
+- Official Leon County parcel boundaries (public)
+- FEMA flood hazard zones for Leon County
 
 ## Tools
 
