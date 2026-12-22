@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Leon County Solar Sites</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    #map { height: 100vh; }
+    #controls {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 1000;
+      background: white;
+      padding: 10px;
+      border-radius: 5px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+  <div id="controls">
+    <label>Min Score: 
+      <select id="scoreFilter">
+        <option value="0">All</option>
+        <option value="40">40+</option>
+        <option value="70" selected>70+</option>
+        <option value="100">100 only</option>
+      </select>
+    </label>
+    <button onclick="downloadData()">Download GeoJSON</button>
+  </div>
+  <div id="map"></div>
+  <script>
+    var map = L.map('map').setView([30.46, -84.28], 10);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    var geojsonLayer;
+    var allData;
+
+    fetch('leon_parcels_web.geojson')
+      .then(response => response.json())
+      .then(data => {
+        allData = data;
+        updateMap();
+      });
+
+    function updateMap() {
+      if (geojsonLayer) map.removeLayer(geojsonLayer);
+      var minScore = parseInt(document.getElementById('scoreFilter').value);
+      var filtered = {
+        type: "FeatureCollection",
+        features: allData.features.filter(f => f.properties.solar_score >= minScore)
+      };
+      geojsonLayer = L.geoJSON(filtered, {
+        style: function(feature) {
+          var score = feature.properties.solar_score;
+          return {
+            color: score >= 100 ? 'red' : score >= 70 ? 'orange' : 'green',
+            weight: 1,
+            fillOpacity: 0.6
+          };
+        },
+        onEachFeature: function(feature, layer) {
+          var p = feature.properties;
+          layer.bindPopup(
+            "<b>Parcel:</b> " + p.PARCEL_ID + "<br>" +
+            "<b>Owner:</b> " + p.OWN_NAME + "<br>" +
+            "<b>Address:</b> " + p.PHY_ADDR1 + "<br>" +
+            "<b>Area (m²):</b> " + Math.round(p.area_m2) + "<br>" +
+            "<b>Score:</b> " + p.solar_score
+          );
+        }
+      }).addTo(map);
+    }
+
+    document.getElementById('scoreFilter').addEventListener('change', updateMap);
+
+    function downloadData() {
+      var minScore = parseInt(document.getElementById('scoreFilter').value);
+      var filtered = {
+        type: "FeatureCollection",
+        features: allData.features.filter(f => f.properties.solar_score >= minScore)
+      };
+      var blob = new Blob([JSON.stringify(filtered)], {type: "application/json"});
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = "leon_solar_sites.geojson";
+      a.click();
+    }
+  </script>
+</body>
+</html>
