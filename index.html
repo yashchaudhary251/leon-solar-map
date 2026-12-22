@@ -19,16 +19,20 @@
   </style>
 </head>
 <body>
-  <div id="controls">
+    <div id="controls">
+    <h3 style="margin:0 0 8px 0;">Leon County Solar Sites</h3>
+    <p style="margin:0 0 10px 0; font-size:13px;">Parcels scored by size for small solar sites</p>
     <label>Min Score: 
       <select id="scoreFilter">
-        <option value="0">All</option>
-        <option value="40">40+</option>
         <option value="70" selected>70+</option>
         <option value="100">100 only</option>
       </select>
     </label>
     <button onclick="downloadData()">Download GeoJSON</button>
+    <div style="margin-top:12px; font-size:13px;">
+      <div><span style="display:inline-block; width:12px; height:12px; background:red; margin-right:6px;"></span> Score 100</div>
+      <div><span style="display:inline-block; width:12px; height:12px; background:orange; margin-right:6px;"></span> Score 70</div>
+    </div>
   </div>
   <div id="map"></div>
   <script>
