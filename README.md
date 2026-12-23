@@ -20,7 +20,7 @@ Parcels start with a size-based score:
 Then these adjustments are applied:
 - −30 points if the parcel overlaps a high-risk flood zone (FEMA Zone A or AE)
 - +20 points if the parcel is within 500 meters of a major road (maximum 100)
-- −40 points if the parcel is over ~200 acres (applied last)
+- −30 points if the parcel is over ~200 acres (applied last)
 
 The web map shows parcels with a final score of 40 or higher.
 
