@@ -35,6 +35,7 @@ The web map shows parcels with a final score of 40 or higher.
 
 - Official Leon County parcel boundaries (public)
 - FEMA flood hazard zones for Leon County
+- OpenStreetMap major roads (motorway, trunk, primary, secondary) via Geofabrik Florida extract
 
 ## Tools
 
