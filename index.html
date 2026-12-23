@@ -2,54 +2,54 @@
 <html>
 <head>
   <title>Leon County Solar Sites</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     body { margin: 0; padding: 0; }
-    #map { 
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      right: 0;
-    }
+    #map { height: 100vh; width: 100%; }
     #controls {
       position: absolute;
       top: 10px;
       right: 10px;
       z-index: 1000;
       background: white;
-      padding: 10px;
-      border-radius: 5px;
-      box-shadow: 0 0 10px rgba(0,0,0,0.3);
-      max-width: 280px;
+      padding: 12px;
+      border-radius: 6px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+      max-width: 260px;
+      font-family: Arial, sans-serif;
       font-size: 13px;
     }
   </style>
 </head>
 <body>
   <div id="controls">
-    <h3 style="margin:0 0 8px 0;">Leon County Solar Sites</h3>
-    <p style="margin:0 0 10px 0; font-size:13px;">Scored by size, flood zones, distance to major roads, and reduced if over 200 acres</p>
+    <h3 style="margin:0 0 6px 0;">Leon County Solar Sites</h3>
+    <p style="margin:0 0 8px 0;">Scored by size, flood zones, distance to major roads, and reduced if over 200 acres</p>
     <label>Min Score: 
       <select id="scoreFilter">
         <option value="40">40+</option>
+        <option value="50">50+</option>
         <option value="60">60+</option>
         <option value="70" selected>70+</option>
         <option value="90">90+</option>
         <option value="100">100 only</option>
       </select>
     </label>
-    <button onclick="downloadData()">Download GeoJSON</button>
-    <div style="margin-top:12px; font-size:13px;">
-      <div><span style="display:inline-block; width:12px; height:12px; background:red; margin-right:6px;"></span> Score 100</div>
-      <div><span style="display:inline-block; width:12px; height:12px; background:darkorange; margin-right:6px;"></span> Score 90</div>
-      <div><span style="display:inline-block; width:12px; height:12px; background:orange; margin-right:6px;"></span> Score 70</div>
-      <div><span style="display:inline-block; width:12px; height:12px; background:gold; margin-right:6px;"></span> Score 60</div>
-      <div><span style="display:inline-block; width:12px; height:12px; background:khaki; margin-right:6px;"></span> Score 50</div>
-      <div><span style="display:inline-block; width:12px; height:12px; background:yellow; margin-right:6px;"></span> Score 40</div>
+    <button onclick="downloadData()" style="margin-left:6px;">Download GeoJSON</button>
+    <div style="margin-top:10px;">
+      <div><span style="display:inline-block;width:12px;height:12px;background:red;margin-right:5px;"></span>100</div>
+      <div><span style="display:inline-block;width:12px;height:12px;background:darkorange;margin-right:5px;"></span>90</div>
+      <div><span style="display:inline-block;width:12px;height:12px;background:orange;margin-right:5px;"></span>70</div>
+      <div><span style="display:inline-block;width:12px;height:12px;background:gold;margin-right:5px;"></span>60</div>
+      <div><span style="display:inline-block;width:12px;height:12px;background:khaki;margin-right:5px;"></span>50</div>
+      <div><span style="display:inline-block;width:12px;height:12px;background:yellow;margin-right:5px;"></span>40</div>
     </div>
+  </div>
   <div id="map"></div>
+
   <script>
     var map = L.map('map').setView([30.46, -84.28], 10);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -60,7 +60,7 @@
     var allData;
 
     fetch('leon_parcels_web_final.geojson')
-      .then(response => response.json())
+      .then(r => r.json())
       .then(data => {
         allData = data;
         updateMap();
@@ -75,29 +75,25 @@
       };
       geojsonLayer = L.geoJSON(filtered, {
         style: function(feature) {
-          var score = feature.properties.solar_score;
+          var s = feature.properties.solar_score;
           var color = 'yellow';
-          if (score >= 100) color = 'red';
-          else if (score >= 90) color = 'darkorange';
-          else if (score >= 70) color = 'orange';
-          else if (score >= 60) color = 'gold';
-          else if (score >= 50) color = 'khaki';
-          return {
-            color: color,
-            weight: 1,
-            fillOpacity: 0.6
-          };
+          if (s >= 100) color = 'red';
+          else if (s >= 90) color = 'darkorange';
+          else if (s >= 70) color = 'orange';
+          else if (s >= 60) color = 'gold';
+          else if (s >= 50) color = 'khaki';
+          return { color: color, weight: 1, fillOpacity: 0.65 };
         },
         onEachFeature: function(feature, layer) {
           var p = feature.properties;
           layer.bindPopup(
             "<b>Parcel:</b> " + p.PARCEL_ID + "<br>" +
-            "<b>Owner:</b> " + p.OWN_NAME + "<br>" +
-            "<b>Address:</b> " + p.PHY_ADDR1 + "<br>" +
+            "<b>Owner:</b> " + (p.OWN_NAME || "") + "<br>" +
+            "<b>Address:</b> " + (p.PHY_ADDR1 || "") + "<br>" +
             "<b>Area (m²):</b> " + Math.round(p.area_m2) + "<br>" +
             "<b>Score:</b> " + p.solar_score + "<br>" +
             "<b>In flood zone:</b> " + (p.in_flood == 1 ? "Yes" : "No") + "<br>" +
-            "<b>Distance to road (m):</b> " + Math.round(p.dist_road_m)
+            "<b>Dist. to road (m):</b> " + Math.round(p.dist_road_m || 0)
           );
         }
       }).addTo(map);
@@ -112,12 +108,12 @@
         features: allData.features.filter(f => f.properties.solar_score >= minScore)
       };
       var blob = new Blob([JSON.stringify(filtered)], {type: "application/json"});
-      var url = URL.createObjectURL(blob);
       var a = document.createElement('a');
-      a.href = url;
+      a.href = URL.createObjectURL(blob);
       a.download = "leon_solar_sites.geojson";
       a.click();
     }
   </script>
 </body>
 </html>
+
