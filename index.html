@@ -22,6 +22,19 @@
       font-family: Arial, sans-serif;
       font-size: 13px;
     }
+    #controls button {
+      background: #2c7be5;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+      margin-left: 6px;
+    }
+    #controls button:hover {
+      background: #1a68d1;
+    }
   </style>
 </head>
 <body>
@@ -47,6 +60,9 @@
       <div><span style="display:inline-block;width:12px;height:12px;background:khaki;margin-right:5px;"></span>50</div>
       <div><span style="display:inline-block;width:12px;height:12px;background:yellow;margin-right:5px;"></span>40</div>
     </div>
+    <p style="margin:10px 0 0 0; font-size:11px; color:#666; border-top:1px solid #eee; padding-top:6px;">
+      Roads: © OpenStreetMap • Flood: FEMA • Parcels: Leon County Property Appraiser
+    </p>
   </div>
   <div id="map"></div>
 
