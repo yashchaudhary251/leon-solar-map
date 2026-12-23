@@ -8,7 +8,7 @@ An interactive web map that ranks land parcels in Leon County, Florida for small
 
 - Shows county parcels colored by a solar suitability score
 - Lets you filter by minimum score
-- Click any parcel to see owner, address, area, score, and whether it is in a flood zone
+- Click any parcel to see owner, address, area, score, flood status, and distance to the nearest major road
 - Download the filtered parcels as GeoJSON
 
 ## Scoring
@@ -24,18 +24,19 @@ Then these adjustments are applied:
 
 The web map shows parcels with a final score of 40 or higher.
 
+## Data sources
+
+- Parcel boundaries: Leon County Property Appraiser / Tallahassee-Leon County GIS
+- Flood zones: FEMA National Flood Hazard Layer (high-risk zones A and AE)
+- Major roads: OpenStreetMap (motorway, trunk, primary, secondary) via Geofabrik Florida extract  
+  © OpenStreetMap contributors
+
 ## How I built it
 
 1. Cleaned and scored the official parcel data in QGIS
-2. Repeated and extended the process in Python with GeoPandas (added flood-zone check and size limit)
+2. Extended the scoring in Python with GeoPandas (flood zones, road distance, large-parcel penalty)
 3. Loaded the data into PostgreSQL/PostGIS
 4. Built the web map with Leaflet and published it on GitHub Pages
-
-## Data
-
-- Official Leon County parcel boundaries (public)
-- FEMA flood hazard zones for Leon County
-- OpenStreetMap major roads (motorway, trunk, primary, secondary) via Geofabrik Florida extract
 
 ## Tools
 
