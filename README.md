@@ -13,14 +13,14 @@ An interactive web map that ranks land parcels in Leon County, Florida for small
 
 ## Scoring
 
-Parcels are scored mainly by size:
+Parcels start with a size-based score:
 - About 10+ acres → 100
 - About 2.5–10 acres → 70
 
-Then these rules are applied:
+Then these adjustments are applied:
 - −30 points if the parcel overlaps a high-risk flood zone (FEMA Zone A or AE)
-- −40 points if the parcel is extremely large (over ~200 acres)
-- +20 points if the parcel is within 500 meters of a major road (capped at 100)
+- +20 points if the parcel is within 500 meters of a major road (maximum 100)
+- −40 points if the parcel is over ~200 acres (applied last)
 
 The web map shows parcels with a final score of 40 or higher.
 
