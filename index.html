@@ -37,9 +37,9 @@
       <div><span style="display:inline-block; width:12px; height:12px; background:darkorange; margin-right:6px;"></span> Score 90</div>
       <div><span style="display:inline-block; width:12px; height:12px; background:orange; margin-right:6px;"></span> Score 70</div>
       <div><span style="display:inline-block; width:12px; height:12px; background:gold; margin-right:6px;"></span> Score 60</div>
+      <div><span style="display:inline-block; width:12px; height:12px; background:khaki; margin-right:6px;"></span> Score 50</div>
       <div><span style="display:inline-block; width:12px; height:12px; background:yellow; margin-right:6px;"></span> Score 40</div>
     </div>
-  </div>
   <div id="map"></div>
   <script>
     var map = L.map('map').setView([30.46, -84.28], 10);
@@ -72,6 +72,7 @@
           else if (score >= 90) color = 'darkorange';
           else if (score >= 70) color = 'orange';
           else if (score >= 60) color = 'gold';
+          else if (score >= 50) color = 'khaki';
           return {
             color: color,
             weight: 1,
