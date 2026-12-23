@@ -21,18 +21,22 @@
 <body>
   <div id="controls">
     <h3 style="margin:0 0 8px 0;">Leon County Solar Sites</h3>
-    <p style="margin:0 0 10px 0; font-size:13px;">Scored by size, reduced if in a flood zone</p>
+    <p style="margin:0 0 10px 0; font-size:13px;">Scored by size, flood zones, and distance to major roads</p>
     <label>Min Score: 
       <select id="scoreFilter">
         <option value="40">40+</option>
+        <option value="60">60+</option>
         <option value="70" selected>70+</option>
+        <option value="90">90+</option>
         <option value="100">100 only</option>
       </select>
     </label>
     <button onclick="downloadData()">Download GeoJSON</button>
     <div style="margin-top:12px; font-size:13px;">
       <div><span style="display:inline-block; width:12px; height:12px; background:red; margin-right:6px;"></span> Score 100</div>
+      <div><span style="display:inline-block; width:12px; height:12px; background:darkorange; margin-right:6px;"></span> Score 90</div>
       <div><span style="display:inline-block; width:12px; height:12px; background:orange; margin-right:6px;"></span> Score 70</div>
+      <div><span style="display:inline-block; width:12px; height:12px; background:gold; margin-right:6px;"></span> Score 60</div>
       <div><span style="display:inline-block; width:12px; height:12px; background:yellow; margin-right:6px;"></span> Score 40</div>
     </div>
   </div>
@@ -63,8 +67,13 @@
       geojsonLayer = L.geoJSON(filtered, {
         style: function(feature) {
           var score = feature.properties.solar_score;
+          var color = 'yellow';
+          if (score >= 100) color = 'red';
+          else if (score >= 90) color = 'darkorange';
+          else if (score >= 70) color = 'orange';
+          else if (score >= 60) color = 'gold';
           return {
-            color: score >= 100 ? 'red' : score >= 70 ? 'orange' : 'yellow',
+            color: color,
             weight: 1,
             fillOpacity: 0.6
           };
@@ -77,7 +86,8 @@
             "<b>Address:</b> " + p.PHY_ADDR1 + "<br>" +
             "<b>Area (m²):</b> " + Math.round(p.area_m2) + "<br>" +
             "<b>Score:</b> " + p.solar_score + "<br>" +
-            "<b>In flood zone:</b> " + (p.in_flood == 1 ? "Yes" : "No")
+            "<b>In flood zone:</b> " + (p.in_flood == 1 ? "Yes" : "No") + "<br>" +
+            "<b>Distance to road (m):</b> " + Math.round(p.dist_road_m)
           );
         }
       }).addTo(map);
