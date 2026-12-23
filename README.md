@@ -17,9 +17,10 @@ Parcels are scored mainly by size:
 - About 10+ acres → 100
 - About 2.5–10 acres → 70
 
-Then two simple reductions are applied:
+Then three simple rules are applied:
 - −30 points if the parcel overlaps a high-risk flood zone (FEMA Zone A or AE)
-- −30 points if the parcel is extremely large (over ~200 acres), because these are usually not practical for small solar sites
+- −30 points if the parcel is extremely large (over ~200 acres)
+- +20 points if the parcel is within 500 meters of a major road (capped at 100)
 
 The web map shows parcels with a final score of 40 or higher.
 
